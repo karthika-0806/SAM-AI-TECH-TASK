@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Real Estate Market Trends Dashboard</title>
+<style>
+  :root{
+    --bg:#0A2028;
+    --panel:#0F2C36;
+    --panel-2:#123340;
+    --line:#1E4A57;
+    --teal:#1FB6AC;
+    --teal-2:#0E7C86;
+    --coral:#FF6152;
+    --amber:#F2B84B;
+    --text:#EAF4F4;
+    --sub:#8FB4B8;
+    --mono:'JetBrains Mono','Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(31,182,172,0.18), transparent 60%),
+      var(--bg);
+    color:var(--text); font-family:'Segoe UI',Roboto,Arial,sans-serif;
+    padding:28px 32px 60px;
+  }
+  .topbar{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:24px;
+    flex-wrap:wrap; gap:12px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .mark{
+    width:38px;height:38px;border-radius:9px;
+    background:linear-gradient(135deg,var(--teal),var(--teal-2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#062026;font-size:15px;
+  }
+  .brand h1{font-size:20px;margin:0;letter-spacing:0.2px;}
+  .brand p{margin:2px 0 0;color:var(--sub);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;}
+  .meta{color:var(--sub); font-family:var(--mono); font-size:12px; text-align:right;}
+  .meta b{color:var(--coral);}
+
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px;}
+  .kpi{
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    position:relative; overflow:hidden;
+  }
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal);}
+  .kpi .label{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--sub);}
+  .kpi .value{font-family:var(--mono); font-size:26px; font-weight:700; margin-top:6px; color:var(--text);}
+  .kpi .sub{font-size:11px; color:var(--sub); margin-top:4px;}
+  .kpi.coral:before{background:var(--coral);}
+  .kpi.amber:before{background:var(--amber);}
+
+  .grid{display:grid; grid-template-columns:1.3fr 1fr; gap:18px; margin-bottom:18px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px;}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+  }
+  .card h2{
+    margin:0 0 4px; font-size:14px; letter-spacing:0.4px; color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h2 .tag{
+    font-family:var(--mono); font-size:10px; background:rgba(31,182,172,0.15); color:var(--teal);
+    padding:2px 7px; border-radius:20px; border:1px solid rgba(31,182,172,0.4);
+  }
+  .card p.desc{margin:0 0 14px; color:var(--sub); font-size:12px;}
+
+  table{width:100%; border-collapse:collapse; font-size:12px;}
+  th{text-align:left; color:var(--sub); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); font-size:10.5px; text-transform:uppercase; letter-spacing:0.5px;}
+  td{padding:7px 8px; border-bottom:1px solid rgba(30,74,87,0.5); font-family:var(--mono); font-size:12px;}
+  tr:hover td{background:rgba(31,182,172,0.06);}
+  .heatcell{display:inline-block; min-width:52px; text-align:center; padding:2px 8px; border-radius:5px; font-weight:700;}
+
+  .legend{display:flex; gap:16px; font-size:11px; color:var(--sub); margin-bottom:8px;}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:9px;height:9px;border-radius:2px;display:inline-block;}
+
+  .footer-note{margin-top:22px; color:var(--sub); font-size:11px; text-align:center; letter-spacing:0.3px;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">SAM</div>
+      <div>
+        <h1>Real Estate Market Trends</h1>
+        <p>Property Price &middot; Rental Yield &middot; Demand-Supply &middot; Geo Heatmap</p>
+      </div>
+    </div>
+    <div class="meta">DATASET: 1,200 LISTINGS &middot; 6 CITIES &middot; 30 LOCALITIES<br>LATEST PERIOD: <b>2026-08</b></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Total Listings Tracked</div>
+      <div class="value">1,200</div>
+      <div class="sub">across 6 metro markets</div>
+    </div>
+    <div class="kpi coral">
+      <div class="label">Avg. Property Price</div>
+      <div class="value">&#8377;17,453,930</div>
+      <div class="sub">blended across all cities</div>
+    </div>
+    <div class="kpi amber">
+      <div class="label">Avg. Rental Yield</div>
+      <div class="value">3.21%</div>
+      <div class="sub">annualized, all property types</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Avg. Days on Market</div>
+      <div class="value">44.3</div>
+      <div class="sub">days to sale / offer</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Property Price Analysis <span class="tag">₹/sqft by city</span></h2>
+      <p class="desc">Average price per sq.ft., by city.</p>
+      <svg id="priceChart" viewBox="0 0 560 260" style="width:100%;height:240px;"></svg>
+    </div>
+    <div class="card">
+      <h2>Rental Yield Comparison <span class="tag">annual %</span></h2>
+      <p class="desc">Average annualized rental yield by city.</p>
+      <svg id="yieldChart" viewBox="0 0 420 260" style="width:100%;height:240px;"></svg>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="grid-column:1 / -1;">
+      <h2>Demand vs Supply Trend <span class="tag">Jan 2024 &ndash; Aug 2026</span></h2>
+      <p class="desc">Monthly new listings vs. units sold, all cities combined.</p>
+      <div class="legend">
+        <span><span class="dot" style="background:#1FB6AC;"></span>New Listings</span>
+        <span><span class="dot" style="background:#FF6152;"></span>Units Sold</span>
+      </div>
+      <svg id="trendChart" viewBox="0 0 1080 240" style="width:100%;height:220px;"></svg>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Geographic Heatmap <span class="tag">by locality</span></h2>
+      <p class="desc">Relative price intensity across localities (darker/redder = higher ₹/sqft). Bubble position approximates city location.</p>
+      <div class="map-wrap"><svg id="mapSvg" viewBox="0 0 480 300" style="width:100%;height:280px;"></svg></div>
+    </div>
+    <div class="card">
+      <h2>Top Localities by Price/Sqft <span class="tag">table</span></h2>
+      <p class="desc">Highest-priced localities, with rental yield and active listings.</p>
+      <table id="geoTable">
+        <thead><tr><th>Locality</th><th>City</th><th>₹/sqft</th><th>Yield %</th><th>Listings</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-note">Synthetic sample dataset generated for dashboard prototyping &middot; SAM AI Technologies &middot; Task 5</div>
+
+<script>
+const DATA = {"city_price": [{"City": "Bengaluru", "AvgPrice": 15247635.0, "AvgPSF": 11340.0, "Count": 190}, {"City": "Chennai", "AvgPrice": 13108647.0, "AvgPSF": 9488.0, "Count": 210}, {"City": "Delhi", "AvgPrice": 21714188.0, "AvgPSF": 15407.0, "Count": 192}, {"City": "Hyderabad", "AvgPrice": 11564652.0, "AvgPSF": 8405.0, "Count": 212}, {"City": "Mumbai", "AvgPrice": 30060474.0, "AvgPSF": 22046.0, "Count": 186}, {"City": "Pune", "AvgPrice": 14679867.0, "AvgPSF": 10504.0, "Count": 210}], "city_yield": [{"City": "Bengaluru", "RentalYieldPct": 3.34}, {"City": "Chennai", "RentalYieldPct": 3.09}, {"City": "Delhi", "RentalYieldPct": 3.12}, {"City": "Hyderabad", "RentalYieldPct": 3.24}, {"City": "Mumbai", "RentalYieldPct": 3.29}, {"City": "Pune", "RentalYieldPct": 3.2}], "type_dist": [{"PropertyType": "Apartment", "Count": 655}, {"PropertyType": "Independent House", "Count": 244}, {"PropertyType": "Studio", "Count": 108}, {"PropertyType": "Villa", "Count": 193}], "trend": [{"Month": "2024-01", "NewListings": 592, "UnitsSold": 404, "Inventory": 4171}, {"Month": "2024-02", "NewListings": 610, "UnitsSold": 417, "Inventory": 4364}, {"Month": "2024-03", "NewListings": 605, "UnitsSold": 423, "Inventory": 4546}, {"Month": "2024-04", "NewListings": 617, "UnitsSold": 393, "Inventory": 4770}, {"Month": "2024-05", "NewListings": 569, "UnitsSold": 366, "Inventory": 4973}, {"Month": "2024-06", "NewListings": 598, "UnitsSold": 371, "Inventory": 5200}, {"Month": "2024-07", "NewListings": 558, "UnitsSold": 324, "Inventory": 5434}, {"Month": "2024-08", "NewListings": 470, "UnitsSold": 370, "Inventory": 5534}, {"Month": "2024-09", "NewListings": 458, "UnitsSold": 363, "Inventory": 5629}, {"Month": "2024-10", "NewListings": 513, "UnitsSold": 331, "Inventory": 5811}, {"Month": "2024-11", "NewListings": 521, "UnitsSold": 377, "Inventory": 5955}, {"Month": "2024-12", "NewListings": 595, "UnitsSold": 403, "Inventory": 6147}, {"Month": "2025-01", "NewListings": 661, "UnitsSold": 445, "Inventory": 6363}, {"Month": "2025-02", "NewListings": 699, "UnitsSold": 473, "Inventory": 6589}, {"Month": "2025-03", "NewListings": 665, "UnitsSold": 482, "Inventory": 6772}, {"Month": "2025-04", "NewListings": 696, "UnitsSold": 463, "Inventory": 7005}, {"Month": "2025-05", "NewListings": 680, "UnitsSold": 471, "Inventory": 7214}, {"Month": "2025-06", "NewListings": 590, "UnitsSold": 356, "Inventory": 7448}, {"Month": "2025-07", "NewListings": 518, "UnitsSold": 386, "Inventory": 7580}, {"Month": "2025-08", "NewListings": 546, "UnitsSold": 386, "Inventory": 7740}, {"Month": "2025-09", "NewListings": 588, "UnitsSold": 301, "Inventory": 8027}, {"Month": "2025-10", "NewListings": 551, "UnitsSold": 353, "Inventory": 8225}, {"Month": "2025-11", "NewListings": 582, "UnitsSold": 373, "Inventory": 8434}, {"Month": "2025-12", "NewListings": 667, "UnitsSold": 430, "Inventory": 8671}, {"Month": "2026-01", "NewListings": 668, "UnitsSold": 528, "Inventory": 8811}, {"Month": "2026-02", "NewListings": 760, "UnitsSold": 536, "Inventory": 9035}, {"Month": "2026-03", "NewListings": 737, "UnitsSold": 516, "Inventory": 9256}, {"Month": "2026-04", "NewListings": 746, "UnitsSold": 531, "Inventory": 9471}, {"Month": "2026-05", "NewListings": 694, "UnitsSold": 505, "Inventory": 9660}, {"Month": "2026-06", "NewListings": 666, "UnitsSold": 467, "Inventory": 9859}, {"Month": "2026-07", "NewListings": 656, "UnitsSold": 432, "Inventory": 10083}, {"Month": "2026-08", "NewListings": 595, "UnitsSold": 442, "Inventory": 10236}], "latest_ds": [{"City": "Mumbai", "NewListings": 76, "UnitsSold": 76, "Inventory": 1352, "DemandIndex": 100.0, "AvgDaysOnMarket": 37}, {"City": "Delhi", "NewListings": 84, "UnitsSold": 56, "Inventory": 1444, "DemandIndex": 66.7, "AvgDaysOnMarket": 44}, {"City": "Bengaluru", "NewListings": 143, "UnitsSold": 103, "Inventory": 2458, "DemandIndex": 72.0, "AvgDaysOnMarket": 51}, {"City": "Chennai", "NewListings": 99, "UnitsSold": 69, "Inventory": 1371, "DemandIndex": 69.7, "AvgDaysOnMarket": 43}, {"City": "Hyderabad", "NewListings": 114, "UnitsSold": 82, "Inventory": 2116, "DemandIndex": 71.9, "AvgDaysOnMarket": 51}, {"City": "Pune", "NewListings": 79, "UnitsSold": 56, "Inventory": 1495, "DemandIndex": 70.9, "AvgDaysOnMarket": 51}], "geo": [{"City": "Mumbai", "Locality": "Malad", "AvgPricePerSqft": 23387, "AvgRentalYieldPct": 3.2, "ListingCount": 40}, {"City": "Mumbai", "Locality": "Andheri", "AvgPricePerSqft": 21771, "AvgRentalYieldPct": 3.33, "ListingCount": 42}, {"City": "Mumbai", "Locality": "Powai", "AvgPricePerSqft": 21677, "AvgRentalYieldPct": 3.41, "ListingCount": 28}, {"City": "Mumbai", "Locality": "Bandra", "AvgPricePerSqft": 21667, "AvgRentalYieldPct": 3.29, "ListingCount": 33}, {"City": "Mumbai", "Locality": "Thane", "AvgPricePerSqft": 21594, "AvgRentalYieldPct": 3.25, "ListingCount": 43}, {"City": "Delhi", "Locality": "Saket", "AvgPricePerSqft": 16627, "AvgRentalYieldPct": 3.15, "ListingCount": 35}, {"City": "Delhi", "Locality": "Vasant Kunj", "AvgPricePerSqft": 15450, "AvgRentalYieldPct": 3.15, "ListingCount": 36}, {"City": "Delhi", "Locality": "Karol Bagh", "AvgPricePerSqft": 15340, "AvgRentalYieldPct": 3.05, "ListingCount": 43}, {"City": "Delhi", "Locality": "Dwarka", "AvgPricePerSqft": 15141, "AvgRentalYieldPct": 3.01, "ListingCount": 41}, {"City": "Delhi", "Locality": "Rohini", "AvgPricePerSqft": 14581, "AvgRentalYieldPct": 3.29, "ListingCount": 37}, {"City": "Bengaluru", "Locality": "Electronic City", "AvgPricePerSqft": 11885, "AvgRentalYieldPct": 3.23, "ListingCount": 37}, {"City": "Bengaluru", "Locality": "Koramangala", "AvgPricePerSqft": 11647, "AvgRentalYieldPct": 3.39, "ListingCount": 45}, {"City": "Bengaluru", "Locality": "HSR Layout", "AvgPricePerSqft": 11441, "AvgRentalYieldPct": 3.32, "ListingCount": 31}, {"City": "Bengaluru", "Locality": "Indiranagar", "AvgPricePerSqft": 11007, "AvgRentalYieldPct": 3.39, "ListingCount": 39}, {"City": "Pune", "Locality": "Baner", "AvgPricePerSqft": 10929, "AvgRentalYieldPct": 3.37, "ListingCount": 53}, {"City": "Pune", "Locality": "Kothrud", "AvgPricePerSqft": 10885, "AvgRentalYieldPct": 3.22, "ListingCount": 42}, {"City": "Bengaluru", "Locality": "Whitefield", "AvgPricePerSqft": 10703, "AvgRentalYieldPct": 3.34, "ListingCount": 38}, {"City": "Pune", "Locality": "Hinjewadi", "AvgPricePerSqft": 10312, "AvgRentalYieldPct": 3.12, "ListingCount": 44}, {"City": "Pune", "Locality": "Viman Nagar", "AvgPricePerSqft": 10306, "AvgRentalYieldPct": 2.82, "ListingCount": 28}, {"City": "Pune", "Locality": "Wakad", "AvgPricePerSqft": 9929, "AvgRentalYieldPct": 3.29, "ListingCount": 43}, {"City": "Chennai", "Locality": "Anna Nagar", "AvgPricePerSqft": 9599, "AvgRentalYieldPct": 3.05, "ListingCount": 41}, {"City": "Chennai", "Locality": "Velachery", "AvgPricePerSqft": 9598, "AvgRentalYieldPct": 3.16, "ListingCount": 53}, {"City": "Chennai", "Locality": "OMR", "AvgPricePerSqft": 9525, "AvgRentalYieldPct": 3.14, "ListingCount": 30}, {"City": "Chennai", "Locality": "Adyar", "AvgPricePerSqft": 9437, "AvgRentalYieldPct": 2.97, "ListingCount": 54}, {"City": "Chennai", "Locality": "T Nagar", "AvgPricePerSqft": 9213, "AvgRentalYieldPct": 3.19, "ListingCount": 32}, {"City": "Hyderabad", "Locality": "Madhapur", "AvgPricePerSqft": 8753, "AvgRentalYieldPct": 3.17, "ListingCount": 40}, {"City": "Hyderabad", "Locality": "Gachibowli", "AvgPricePerSqft": 8428, "AvgRentalYieldPct": 3.31, "ListingCount": 45}, {"City": "Hyderabad", "Locality": "Banjara Hills", "AvgPricePerSqft": 8406, "AvgRentalYieldPct": 3.28, "ListingCount": 46}, {"City": "Hyderabad", "Locality": "Kukatpally", "AvgPricePerSqft": 8219, "AvgRentalYieldPct": 3.07, "ListingCount": 44}, {"City": "Hyderabad", "Locality": "Kondapur", "AvgPricePerSqft": 8215, "AvgRentalYieldPct": 3.4, "ListingCount": 37}], "latest_month": "2026-08", "total_properties": 1200, "avg_price_overall": 17453930, "avg_yield_overall": 3.21, "avg_dom_overall": 44.3};
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs){
+  const e = document.createElementNS(ns, tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+
+// ---------- Bar chart: Price per sqft by city (vertical bars) ----------
+(function(){
+  const svg = document.getElementById('priceChart');
+  const W=560,H=260,padL=60,padR=20,padT=20,padB=40;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const items = [...DATA.city_price].sort((a,b)=>b.AvgPSF-a.AvgPSF);
+  const maxV = Math.max(...items.map(d=>d.AvgPSF))*1.1;
+  const bw = plotW/items.length*0.6;
+  const gap = plotW/items.length;
+
+  // gridlines
+  for(let i=0;i<=4;i++){
+    const y = padT + plotH - (plotH*i/4);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,stroke:'rgba(30,74,87,0.5)','stroke-width':1}));
+    const val = Math.round(maxV*i/4);
+    const t = el('text',{x:padL-8,y:y+4,fill:'#8FB4B8','font-size':10,'text-anchor':'end','font-family':'monospace'});
+    t.textContent = (val/1000).toFixed(0)+'k';
+    svg.appendChild(t);
+  }
+  items.forEach((d,i)=>{
+    const x = padL + gap*i + (gap-bw)/2;
+    const h = plotH * (d.AvgPSF/maxV);
+    const y = padT + plotH - h;
+    svg.appendChild(el('rect',{x,y,width:bw,height:h,rx:5,fill:'#1FB6AC'}));
+    const lbl = el('text',{x:x+bw/2,y:H-padB+16,fill:'#8FB4B8','font-size':10,'text-anchor':'middle'});
+    lbl.textContent = d.City;
+    svg.appendChild(lbl);
+    const vt = el('text',{x:x+bw/2,y:y-6,fill:'#EAF4F4','font-size':10,'text-anchor':'middle','font-family':'monospace'});
+    vt.textContent = (d.AvgPSF/1000).toFixed(1)+'k';
+    svg.appendChild(vt);
+  });
+})();
+
+// ---------- Horizontal bar: Rental yield by city ----------
+(function(){
+  const svg = document.getElementById('yieldChart');
+  const W=420,H=260,padL=90,padR=40,padT=10,padB=10;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const items = [...DATA.city_yield].sort((a,b)=>b.RentalYieldPct-a.RentalYieldPct);
+  const maxV = Math.max(...items.map(d=>d.RentalYieldPct))*1.15;
+  const bh = plotH/items.length*0.55;
+  const gap = plotH/items.length;
+  items.forEach((d,i)=>{
+    const y = padT + gap*i + (gap-bh)/2;
+    const w = plotW * (d.RentalYieldPct/maxV);
+    svg.appendChild(el('rect',{x:padL,y,width:w,height:bh,rx:5,fill:'#F2B84B'}));
+    const lbl = el('text',{x:padL-8,y:y+bh/2+4,fill:'#8FB4B8','font-size':10,'text-anchor':'end'});
+    lbl.textContent = d.City;
+    svg.appendChild(lbl);
+    const vt = el('text',{x:padL+w+8,y:y+bh/2+4,fill:'#EAF4F4','font-size':10,'font-family':'monospace'});
+    vt.textContent = d.RentalYieldPct+'%';
+    svg.appendChild(vt);
+  });
+})();
+
+// ---------- Line/area chart: demand vs supply trend ----------
+(function(){
+  const svg = document.getElementById('trendChart');
+  const W=1080,H=240,padL=50,padR=20,padT=15,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const trend = DATA.trend;
+  const maxV = Math.max(...trend.map(d=>Math.max(d.NewListings,d.UnitsSold)))*1.1;
+  const n = trend.length;
+  const xFor = i => padL + plotW*(i/(n-1));
+  const yFor = v => padT + plotH - plotH*(v/maxV);
+
+  for(let i=0;i<=4;i++){
+    const y = padT + plotH - (plotH*i/4);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,stroke:'rgba(30,74,87,0.5)','stroke-width':1}));
+  }
+
+  function pathFor(key,color,fillOpacity){
+    let d = '';
+    trend.forEach((pt,i)=>{
+      const x=xFor(i), y=yFor(pt[key]);
+      d += (i===0? 'M':'L') + x + ',' + y + ' ';
+    });
+    svg.appendChild(el('path',{d,fill:'none',stroke:color,'stroke-width':2}));
+    // fill area
+    let areaD = d + `L${xFor(n-1)},${padT+plotH} L${xFor(0)},${padT+plotH} Z`;
+    const areaEl = el('path',{d:areaD,fill:color,'fill-opacity':fillOpacity,stroke:'none'});
+    svg.insertBefore(areaEl, svg.firstChild.nextSibling);
+  }
+  pathFor('NewListings','#1FB6AC',0.12);
+  pathFor('UnitsSold','#FF6152',0.10);
+
+  // x labels every 4 months
+  trend.forEach((pt,i)=>{
+    if(i % 4 === 0){
+      const t = el('text',{x:xFor(i),y:H-8,fill:'#8FB4B8','font-size':9,'text-anchor':'middle'});
+      t.textContent = pt.Month;
+      svg.appendChild(t);
+    }
+  });
+})();
+
+// ---------- Geo table ----------
+const tbody = document.querySelector('#geoTable tbody');
+const geoSorted = [...DATA.geo].sort((a,b) => b.AvgPricePerSqft - a.AvgPricePerSqft).slice(0, 10);
+const maxPsf = Math.max(...DATA.geo.map(d => d.AvgPricePerSqft));
+const minPsf = Math.min(...DATA.geo.map(d => d.AvgPricePerSqft));
+function heatColor(v){
+  const t = (v - minPsf) / (maxPsf - minPsf);
+  const r = Math.round(31 + t*(255-31));
+  const g = Math.round(182 - t*(182-97));
+  const b = Math.round(172 - t*(172-82));
+  return `rgb(${r},${g},${b})`;
+}
+geoSorted.forEach(d => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${d.Locality}</td><td>${d.City}</td>
+    <td><span class="heatcell" style="background:${heatColor(d.AvgPricePerSqft)}22;color:${heatColor(d.AvgPricePerSqft)};border:1px solid ${heatColor(d.AvgPricePerSqft)}66;">₹${d.AvgPricePerSqft.toLocaleString('en-IN')}</span></td>
+    <td>${d.AvgRentalYieldPct}%</td><td>${d.ListingCount}</td>`;
+  tbody.appendChild(tr);
+});
+
+// ---------- Pseudo-map ----------
+const cityPos = {
+  "Delhi": [225, 55], "Mumbai": [120, 165], "Pune": [140, 185],
+  "Hyderabad": [220, 190], "Bengaluru": [200, 235], "Chennai": [250, 245]
+};
+const svgMap = document.getElementById('mapSvg');
+for(let i=0;i<5;i++){
+  svgMap.appendChild(el('line',{x1:40,x2:440,y1:20+i*60,y2:20+i*60,stroke:'rgba(31,182,172,0.08)'}));
+}
+DATA.geo.forEach(d => {
+  const base = cityPos[d.City];
+  if(!base) return;
+  const seed = (d.Locality.length*13 + d.City.length*7) % 40 - 20;
+  const seed2 = (d.Locality.charCodeAt(0)*3) % 40 - 20;
+  const cx = base[0]+seed, cy = base[1]+seed2;
+  const r = 4 + (d.ListingCount/10);
+  const c = el('circle',{cx,cy,r,fill:heatColor(d.AvgPricePerSqft),'fill-opacity':0.55,stroke:heatColor(d.AvgPricePerSqft),'stroke-width':1});
+  const title = el('title',{});
+  title.textContent = `${d.Locality}, ${d.City}: ₹${d.AvgPricePerSqft}/sqft`;
+  c.appendChild(title);
+  svgMap.appendChild(c);
+});
+Object.entries(cityPos).forEach(([city,[x,y]]) => {
+  const t = el('text',{x,y:y-18,fill:'#8FB4B8','font-size':10,'text-anchor':'middle','font-family':'monospace'});
+  t.textContent = city;
+  svgMap.appendChild(t);
+});
+</script>
+</body>
+</html>
